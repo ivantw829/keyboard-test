@@ -3,22 +3,31 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>鍵盤按鍵診斷工具 - 免費線上按鍵測試</title>
-<meta name="description" content="免費線上鍵盤診斷工具，快速檢測鍵盤按鍵功能。支援按鍵計數、連點偵測、故障標記、測試進度與深淺主題切換。">
-<meta name="keywords" content="鍵盤測試,按鍵診斷,鍵盤檢測,連點偵測,線上工具,免費檢測">
+<title>線上鍵盤測試｜免費鍵盤按鍵診斷與連點偵測工具</title>
+<meta name="description" content="免費線上鍵盤按鍵診斷工具，免安裝開啟即測。支援 Mac 與 Windows (ANSI) 佈局、實體按鍵計數、80ms 連點偵測、手動故障標記與深淺主題切換，快速找出失靈或連點按鍵。">
 <meta name="author" content="Keyboard Test Tool">
-<meta property="og:title" content="鍵盤按鍵診斷工具 - 免費線上按鍵測試">
-<meta property="og:description" content="免費線上鍵盤診斷工具，快速檢測鍵盤按鍵功能。支援計數、連點偵測、故障標記、深淺主題切換。">
+<meta property="og:site_name" content="鍵盤按鍵診斷工具">
+<meta property="og:title" content="線上鍵盤測試｜免費鍵盤按鍵診斷與連點偵測工具">
+<meta property="og:description" content="免費線上鍵盤按鍵診斷工具，免安裝開啟即測。支援 Mac 與 Windows (ANSI) 佈局、實體按鍵計數、80ms 連點偵測、手動故障標記與深淺主題切換。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ivantw829.github.io/keyboard-test/">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="鍵盤按鍵診斷工具">
-<meta name="twitter:description" content="免費線上鍵盤診斷工具，快速檢測鍵盤按鍵功能。">
+<meta property="og:image" content="https://ivantw829.github.io/keyboard-test/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="鍵盤按鍵診斷工具 — 免費線上鍵盤測試與連點偵測介面預覽">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="線上鍵盤測試｜免費鍵盤按鍵診斷與連點偵測工具">
+<meta name="twitter:description" content="免費線上鍵盤按鍵診斷工具，支援 Mac / Windows 佈局、按鍵計數、80ms 連點偵測與故障標記。">
+<meta name="twitter:image" content="https://ivantw829.github.io/keyboard-test/og-image.png">
+<meta name="twitter:image:alt" content="鍵盤按鍵診斷工具 — 免費線上鍵盤測試與連點偵測介面預覽">
 <link rel="canonical" href="https://ivantw829.github.io/keyboard-test/">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1c1c1e" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='8' width='56' height='48' rx='12' fill='%230071e3'/%3E%3Crect x='12' y='14' width='40' height='28' rx='7' fill='%23fff' fill-opacity='.92'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <script>
   // 先套用已儲存的主題，避免載入時閃爍
   (function () {
@@ -341,6 +350,56 @@
   .dot.chatter { background: var(--flag-chatter); }
   .dot.manual  { background: var(--flag-manual); }
 
+  .info-section {
+    width: 100%;
+    max-width: 780px;
+    margin-top: 36px;
+  }
+  .info-section h2 {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0 0 12px;
+    text-align: center;
+    color: var(--text);
+  }
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .faq-list details {
+    background: var(--container-bg);
+    border: 1px solid var(--btn-border);
+    border-radius: 14px;
+    padding: 12px 16px;
+  }
+  .faq-list summary {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .faq-list summary::-webkit-details-marker { display: none; }
+  .faq-list summary::after {
+    content: "+";
+    font-size: 18px;
+    line-height: 1;
+    color: var(--muted);
+    flex: none;
+  }
+  .faq-list details[open] summary::after { content: "−"; }
+  .faq-list p {
+    margin: 10px 0 0;
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--muted);
+  }
+
   @media (max-width: 480px) {
     body { padding: 24px 12px; }
   }
@@ -374,11 +433,33 @@
   </section>
 
   <ul class="legend">
-    <li><span class="dot idle"></span>未測試</li>
-    <li><span class="dot hit"></span>已測試（數字為次數）</li>
-    <li><span class="dot chatter">!</span>疑似連點</li>
-    <li><span class="dot manual">!</span>手動標記故障</li>
+    <li><span class="dot idle" aria-hidden="true"></span>未測試</li>
+    <li><span class="dot hit" aria-hidden="true"></span>已測試（數字為次數）</li>
+    <li><span class="dot chatter" aria-hidden="true">!</span>疑似連點</li>
+    <li><span class="dot manual" aria-hidden="true">!</span>手動標記故障</li>
   </ul>
+
+  <section class="info-section" aria-labelledby="faq-heading">
+    <h2 id="faq-heading">常見問題與使用說明</h2>
+    <div class="faq-list">
+      <details>
+        <summary>如何使用鍵盤診斷工具？</summary>
+        <p>直接按下實體鍵盤上的每個按鍵，工具會在對應按鍵上即時累計次數並顯示測試進度。點擊畫面上的按鍵可手動標記有問題的按鍵，方便維修或驗收時記錄。</p>
+      </details>
+      <details>
+        <summary>徽章顏色代表什麼？</summary>
+        <p>灰色數字表示尚未測試，綠色數字表示已測試且顯示按下次數；按鍵左上角的橘色驚嘆號表示疑似連點，紅色驚嘆號表示手動標記故障。</p>
+      </details>
+      <details>
+        <summary>什麼是連點偵測？</summary>
+        <p>按一次卻觸發兩次（chatter）是機械鍵盤與筆電鍵盤常見的故障。同一顆鍵兩次按下的間隔小於 80 毫秒時，工具會自動以橘色驚嘆號標示並記錄間隔時間。</p>
+      </details>
+      <details>
+        <summary>為什麼切換輸入法或按 Shift 不影響測試結果？</summary>
+        <p>本工具依據實體按鍵位置（KeyboardEvent.code）判斷，因此不受注音、倉頡等輸入法或 Shift、Caps Lock 狀態影響，並能分辨左右兩側的 Shift、Ctrl、Alt 與 Command 鍵。</p>
+      </details>
+    </div>
+  </section>
 </main>
 
 <script>
@@ -684,6 +765,11 @@ resetAll();
     btn.blur();
   });
 })();
+
+// 點擊 FAQ 標題後釋放焦點，避免後續按空白鍵或 Enter 測試鍵盤時誤開合摺疊區塊
+document.querySelectorAll('.faq-list summary').forEach(el => {
+  el.addEventListener('click', () => el.blur());
+});
 </script>
 
 <script type="application/ld+json">
@@ -691,18 +777,29 @@ resetAll();
   "@context": "https://schema.org",
   "@type": "WebApplication",
   "name": "鍵盤按鍵診斷工具",
-  "description": "免費線上鍵盤診斷工具，快速檢測鍵盤按鍵功能。支援計數、連點偵測、故障標記、深淺主題切換。",
+  "alternateName": ["線上鍵盤測試", "鍵盤連點偵測工具"],
+  "description": "免費線上鍵盤按鍵診斷工具，免安裝開啟即測。支援 Mac 與 Windows (ANSI) 佈局、實體按鍵計數、80ms 連點偵測、手動故障標記與深淺主題切換。",
   "url": "https://ivantw829.github.io/keyboard-test/",
+  "image": "https://ivantw829.github.io/keyboard-test/og-image.png",
+  "inLanguage": "zh-TW",
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "Any",
+  "browserRequirements": "需要啟用 JavaScript 的現代瀏覽器",
+  "featureList": [
+    "實體按鍵位置即時偵測與次數累計（不受輸入法影響）",
+    "80 毫秒內連點（Chatter）自動偵測標示",
+    "手動點擊標記故障按鍵與測試進度統計",
+    "Mac 與 Windows (ANSI) 鍵盤佈局切換",
+    "跟隨系統、深色與淺色主題切換"
+  ],
   "offers": {
     "@type": "Offer",
     "price": "0",
-    "priceCurrency": "USD"
+    "priceCurrency": "TWD"
   },
   "author": {
     "@type": "Organization",
-    "name": "Keyboard Test"
+    "name": "Keyboard Test Tool"
   }
 }
 </script>
@@ -717,7 +814,7 @@ resetAll();
       "name": "如何使用鍵盤診斷工具？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "直接按下鍵盤上的每個按鍵，工具會在對應按鍵上計數並顯示測試進度。點擊螢幕上的按鍵可手動標記有問題的按鍵。"
+        "text": "直接按下實體鍵盤上的每個按鍵，工具會在對應按鍵上即時累計次數並顯示測試進度。點擊畫面上的按鍵可手動標記有問題的按鍵，方便維修或驗收時記錄。"
       }
     },
     {
@@ -725,7 +822,7 @@ resetAll();
       "name": "徽章顏色代表什麼？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "灰色表示尚未測試，綠色表示已測試且數字為按下次數。橘色驚嘆號表示疑似連點，紅色驚嘆號表示手動標記故障。"
+        "text": "灰色數字表示尚未測試，綠色數字表示已測試且顯示按下次數；按鍵左上角的橘色驚嘆號表示疑似連點，紅色驚嘆號表示手動標記故障。"
       }
     },
     {
@@ -733,7 +830,15 @@ resetAll();
       "name": "什麼是連點偵測？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "按一次卻觸發兩次（chatter）是常見的鍵盤故障。同一顆鍵兩次按下的間隔小於 80 毫秒時，工具會自動以橘色驚嘆號標示。"
+        "text": "按一次卻觸發兩次（chatter）是機械鍵盤與筆電鍵盤常見的故障。同一顆鍵兩次按下的間隔小於 80 毫秒時，工具會自動以橘色驚嘆號標示並記錄間隔時間。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "為什麼切換輸入法或按 Shift 不影響測試結果？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "本工具依據實體按鍵位置（KeyboardEvent.code）判斷，因此不受注音、倉頡等輸入法或 Shift、Caps Lock 狀態影響，並能分辨左右兩側的 Shift、Ctrl、Alt 與 Command 鍵。"
       }
     }
   ]
